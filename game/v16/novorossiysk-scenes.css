@@ -1,0 +1,78 @@
+.scene-framed .scene-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .55rem;
+  padding: .55rem .7rem;
+  background: #171c1b;
+  border: 1px solid #66554d;
+  border-bottom: 0;
+}
+.scene-framed .scene-toolbar :is(.stage-top-left, .stage-top-right) {
+  position: static;
+  inset: auto;
+  background: transparent !important;
+}
+.scene-framed .stage-top-left { min-width: 0; max-width: none !important; }
+.scene-framed .stage-top-right { flex-shrink: 0; }
+.scene-framed .stage-top-right button { min-width: 36px; min-height: 36px; }
+.scene-framed .stage-window {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border-radius: 0 !important;
+}
+.scene-framed .stage-window.is-zoomed { touch-action: none; }
+.scene-framed .scene-camera > img { display: block; object-fit: fill; filter: none; }
+.scene-framed .scene-camera::after, .scene-framed .stage-window::after,
+.scene-framed .scene-fog { display: none; }
+.scene-framed .stage-bottom {
+  position: static;
+  padding: .38rem .7rem !important;
+  background: #171c1b !important;
+  border: 1px solid #66554d !important;
+  border-block-start: 0 !important;
+}
+.scene-framed .stage-bottom > span { background: transparent; padding: 0; }
+.scene-framed .hotspot {
+  background: #11191bd6;
+  box-shadow: 0 0 0 3px #aa5a4260 !important;
+  animation: none;
+}
+.scene-framed .hotspot.found { background: #25342f; }
+.scene-framed .hotspot:focus-visible { outline: 2px solid #fff0d6; outline-offset: 3px; }
+.scene-framed .scene-witness {
+  margin-block-start: .65rem;
+  padding: .45rem .7rem;
+  min-height: 44px;
+  background: #29231f;
+  border: 1px solid #97664f;
+  color: #f0dfc9;
+  text-align: left;
+}
+.scene-framed .scene-witness[hidden] { display: none !important; }
+@media (max-width: 700px) {
+  .scene-framed .stage-top-right button { width: 36px; height: 36px; }
+  .scene-framed .hotspot {
+    min-width: 44px !important;
+    min-height: 44px !important;
+    width: 44px;
+    height: 44px;
+    box-shadow: none !important;
+    border: 0;
+    background: transparent;
+  }
+  .scene-framed .hotspot::after { display: none; }
+  .scene-framed .hotspot > i {
+    width: 30px;
+    height: 30px;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    border: 1px solid #e6c6a9;
+    border-radius: 50%;
+    background: #11191be6;
+  }
+  .scene-framed .hotspot.found > i { background: #25342f; }
+}
