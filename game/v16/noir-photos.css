@@ -1,0 +1,76 @@
+:root {
+  --noir-photo: grayscale(1) brightness(1.05) contrast(1.14) brightness(.98);
+  --noir-document: grayscale(1) brightness(1.10) contrast(1.10);
+  --noir-backdrop: grayscale(1) brightness(.82) contrast(1.16);
+  --noir-grain: url("./assets/noir-grain.png");
+  --noir-vignette: radial-gradient(ellipse at 48% 42%, transparent 52%, #08080855 100%);
+}
+
+/* All art, including the older case files, shares the same monochrome grade. */
+@layer noir-photos {
+  :where(img) { filter: var(--noir-photo) !important; }
+
+  :where(.td-approved-photo, .td-proof-document, .moscow-proof-generated, .moscow-evidence-thumb,
+    .archiveart, .evidence-thumb, .turnarea, #compareBox) img {
+    filter: var(--noir-document) !important;
+  }
+
+  :where(.home-image, .intro-bg, .rd-hero-art, .rd-promo-photo, .hero-photo,
+    .section-scene .scene-image) {
+    filter: var(--noir-backdrop) !important;
+  }
+
+  :where(.inner-dark, .rd-hero-scrim, .rd-process-mask, .rd-promo-overlay, .scene-overlay),
+  :where(.case-intro, .city-catalog-media, .map-surface, .rd-feature-image)::after {
+    filter: grayscale(1) !important;
+  }
+
+  #comparisonImage.noir-analysis {
+    filter: grayscale(1) brightness(1.34) contrast(1.26) !important;
+  }
+
+  :where(.map-surface, .finish-screen) {
+    background: #101113 !important;
+    filter: none !important;
+  }
+}
+
+/* The tones sit on the image plane. Marker colors and document text stay legible. */
+:where(.map-surface, .finish-screen) {
+  position: relative;
+  isolation: isolate;
+}
+
+:where(.map-surface, .finish-screen)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  filter: var(--noir-backdrop);
+  background: linear-gradient(0deg, #090909bf, #1515152b),
+    url("./assets/panorama.webp") center / cover no-repeat;
+}
+
+.finish-screen::before {
+  background-image: linear-gradient(0deg, #080808 4%, #101010a8 50%, transparent),
+    url("./assets/novorossiysk-scenes/pass.webp");
+}
+
+.cover-photo::after,
+.investigation-photo::after,
+.scene-framed .scene-camera::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--noir-vignette), var(--noir-grain);
+  opacity: .43;
+}
+
+.investigation-photo :is(figcaption, .aligned-pin) { z-index: 1; }
+
+#view-cities .city-catalog-media::after {
+  background: linear-gradient(180deg, transparent 55%, #090909a0), var(--noir-grain);
+}

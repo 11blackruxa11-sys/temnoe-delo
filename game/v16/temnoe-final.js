@@ -24,9 +24,9 @@
     if(!routes.has(page))page="home";
     $$(".view").forEach(el=>{const active=el.id==="view-"+page;el.classList.toggle("active",active);el.setAttribute("aria-hidden",String(!active));});
     $$("[data-route]").forEach(el=>{if(el.closest(".primary-nav")){const active=el.dataset.route===page||(el.dataset.route==="cities"&&(page==="moscow-case"||page==="moscow"||page==="spb-case"||page==="spb"));el.classList.toggle("active",active);if(active)el.setAttribute("aria-current","page");else el.removeAttribute("aria-current");}});
-    if(page==="play"&&!frameLoaded){frame.src="./investigation-premium.html?play=1&asset=37-scenes";frameLoaded=true;}
-    if(page==="spb"&&!spbFrameLoaded){spbFrame.src="./spb-investigation.html?v=2-scenes";spbFrameLoaded=true;}
-    if(page==="moscow"&&!moscowFrameLoaded){moscowFrame.src="./moscow-investigation.html?v=37-scenes";moscowFrameLoaded=true;}
+    if(page==="play"&&!frameLoaded){frame.src="./investigation-premium.html?play=1&asset=38-noir";frameLoaded=true;}
+    if(page==="spb"&&!spbFrameLoaded){spbFrame.src="./spb-investigation.html?v=3-noir";spbFrameLoaded=true;}
+    if(page==="moscow"&&!moscowFrameLoaded){moscowFrame.src="./moscow-investigation.html?v=38-noir";moscowFrameLoaded=true;}
     // Pause hidden city soundscapes. Only the visible investigation may play.
     frame?.contentWindow?.postMessage({type:"td:case-visible",active:page==="play"},location.origin);
     moscowFrame?.contentWindow?.postMessage({type:"td:case-visible",active:page==="moscow"},location.origin);
