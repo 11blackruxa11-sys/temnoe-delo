@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121417">
+  <meta name="description" content="Тёмное дело. Осмотри место, сверь документы и докажи свою версию.">
+  <title>Тёмное дело · Досье</title>
+  <link rel="stylesheet" href="./field.css">
+  <script type="module" src="./field.js"></script>
+</head>
+<body>
+  <header class="casebar">
+    <div class="frame bar-inner">
+      <a class="wordmark" href="./index.html#home">ТЁМНОЕ <em>ДЕЛО</em></a>
+      <a class="back" href="./index.html#cities">Архив городов</a>
+    </div>
+  </header>
+  <main id="case"></main>
+  <noscript><p class="frame">Для расследования включи JavaScript в браузере.</p></noscript>
+  <dialog id="record">
+    <div class="paper-sheet">
+      <form method="dialog" class="paper-top"><button aria-label="Закрыть документ" autofocus>×</button></form>
+      <div id="record-content"></div>
+      <form method="dialog"><button class="paper-action">Вернуться к делу</button></form>
+    </div>
+  </dialog>
+</body>
+</html>
