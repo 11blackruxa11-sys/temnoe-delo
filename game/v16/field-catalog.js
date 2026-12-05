@@ -20,7 +20,7 @@ window.addEventListener('pageshow', applyProgress);
 const details = document.createElement('details');
 details.className = 'city-catalog-credits';
 const heading = document.createElement('summary');
-heading.textContent = 'Источники фотографий';
+heading.textContent = 'Источники фотографий для осмотра';
 const list = document.createElement('ul');
 for (const entry of Object.values(cases)) {
   const item = document.createElement('li');
@@ -34,6 +34,6 @@ for (const entry of Object.values(cases)) {
   list.append(item);
 }
 const edits = document.createElement('p');
-edits.textContent = 'Фотографии с Wikimedia Commons. WebP-версии, кадрирование и цветокоррекция в интерфейсе.';
+edits.textContent = 'Фотографии в заданиях осмотра взяты с Wikimedia Commons. Обложки и игровые локации представляют собой фотореконструкции.';
 details.append(heading, list, edits);
 document.querySelector('.city-catalog-end')?.append(details);

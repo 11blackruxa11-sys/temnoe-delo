@@ -1,4 +1,4 @@
-import { cases, licenseLink, photoCredit, photoPath, progressKey } from './field-cases.js';
+import { cases, coverPath, licenseLink, photoCredit, photoPath, progressKey } from './field-cases.js?v=2';
 
 const root = document.querySelector('#case');
 const dialog = document.querySelector('#record');
@@ -52,7 +52,7 @@ function caseImage(alt = '', options = '') {
 function header() {
   const doneCount = Number(state.anchor) + Number(state.solved) + Number(state.done);
   return `<section class="case-intro">
-    <div class="cover-photo" aria-hidden="true">${caseImage('', 'fetchpriority="high"')}</div>
+    <div class="cover-photo" aria-hidden="true"><img src="${coverPath(slug)}" alt="" fetchpriority="high"></div>
     <div class="frame intro-content">
       <p class="eyebrow"><span>ДЕЛО №${entry.number}</span> <span>${entry.city}</span></p>
       <h1>${entry.title}</h1>

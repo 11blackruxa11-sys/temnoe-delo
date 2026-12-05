@@ -241,3 +241,6 @@ export const licenseLink = license => ({
   'CC BY-SA 3.0': 'https://creativecommons.org/licenses/by-sa/3.0/',
   'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/'
 })[license];
+
+const covers = {'novorossiysk': 'novorossiysk-scenes/pass.webp', 'moscow': 'city-scenes/moscow-garden.webp', 'spb': 'city-scenes/spb-sphinx.webp', 'ekaterinburg': 'city-scenes/ekaterinburg-4.webp', 'kazan': 'city-scenes/kazan-2.webp', 'samara': 'city-scenes/samara-1.webp', 'kaliningrad': 'city-scenes/kaliningrad-1.webp'};
+export const coverPath = slug => './assets/' + covers[slug];
